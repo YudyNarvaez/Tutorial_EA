@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutorial Enterprise Architect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">EA</div>
+        <div>
+          <strong>Tutorial Enterprise Architect</strong>
+          <p>Versión web interactiva</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#video">Video</a>
+        <a href="#galeria">Galería</a>
+        <a href="#practica">Práctica</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Aprendizaje visual</span>
+          <h1>Aprende Enterprise Architect con una página más clara y bonita.</h1>
+          <p>Esta página integra un tutorial en formato web con video, guía pedagógica, carrusel visual y una pequeña interacción para el estudiante.</p>
+          <div class="actions">
+            <a class="btn primary" href="#video">Ver tutorial</a>
+            <a class="btn secondary" href="#practica">Ir a la práctica</a>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>¿Qué incluye?</h2>
+          <ul>
+            <li>Video integrado desde YouTube.</li>
+            <li>Carrusel con escenas visuales del proceso.</li>
+            <li>Actividad rápida de comprensión.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="video" class="section">
+      <div class="container two-cols">
+        <div>
+          <h2>Video tutorial</h2>
+          <div class="video-box">
+            <iframe src="https://www.youtube.com/embed/g4xuc6G3TmE" title="Video tutorial" loading="lazy" allowfullscreen></iframe>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Guía de observación</h3>
+          <p>Mientras ves el video, identifica estos puntos:</p>
+          <ol>
+            <li>Diferencia entre puesta en marcha y despliegue.</li>
+            <li>Ambientes: desarrollo, calidad, preproducción y producción.</li>
+            <li>Cómo DevOps acelera la implementación.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="section alt">
+      <div class="container">
+        <h2>Carrusel visual</h2>
+        <div class="carousel-wrapper">
+          <button class="nav-btn" id="prev">◀</button>
+          <div class="carousel" id="carousel">
+            <div class="slide active">
+              <h3>Interfaz general</h3>
+              <p>Explora el panel de proyecto, la zona de diagramas y la organización por paquetes.</p>
+            </div>
+            <div class="slide">
+              <h3>Modelado UML</h3>
+              <p>Construye casos de uso, clases y relaciones manteniendo coherencia en el diseño.</p>
+            </div>
+            <div class="slide">
+              <h3>Documentación</h3>
+              <p>Relaciona requerimientos, diseño y reportes exportables para apoyar el proyecto.</p>
+            </div>
+          </div>
+          <button class="nav-btn" id="next">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="practica" class="section">
+      <div class="container two-cols">
+        <div class="panel">
+          <h2>Mini actividad</h2>
+          <p>Selecciona la opción correcta:</p>
+          <div class="quiz">
+            <button class="answer" data-ok="false">Usar siempre el mismo tipo de diagrama.</button>
+            <button class="answer" data-ok="true">Elegir el diagrama adecuado y mantener trazabilidad.</button>
+            <button class="answer" data-ok="false">Dibujar primero y organizar después.</button>
+          </div>
+          <div id="feedback" class="feedback"></div>
+        </div>
+        <div class="panel">
+          <h2>Tu reflexión</h2>
+          <textarea id="note" placeholder="Escribe aquí una idea clave del tutorial..."></textarea>
+          <div id="preview" class="preview">Aquí aparecerá tu texto.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    let current = 0;
+    function showSlide(index) {
+      slides.forEach(s => s.classList.remove('active'));
+      current = (index + slides.length) % slides.length;
+      slides[current].classList.add('active');
+    }
+    document.getElementById('prev').addEventListener('click', () => showSlide(current - 1));
+    document.getElementById('next').addEventListener('click', () => showSlide(current + 1));
+
+    document.querySelectorAll('.answer').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ok = btn.dataset.ok === 'true';
+        const box = document.getElementById('feedback');
+        box.textContent = ok
+          ? 'Correcto: esa opción refleja una práctica adecuada en Enterprise Architect.'
+          : 'Revisa: conviene organizar el proyecto y elegir el diagrama según el objetivo.';
+        box.classList.add('show');
+      });
+    });
+
+    const note = document.getElementById('note');
+    const preview = document.getElementById('preview');
+    note.addEventListener('input', () => {
+      preview.textContent = note.value.trim() || 'Aquí aparecerá tu texto.';
+    });
+  </script>
+</body>
+</html>
